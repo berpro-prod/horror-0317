@@ -1,0 +1,864 @@
+{
+  "title": "03:17",
+  "subtitle": "Llamada entrante: Tú",
+  "bible": {
+    "logline": "A las 03:17, tu móvil recibe mensajes, notas de voz y llamadas desde tu propio número, grabadas dentro de tu piso con cuatro minutos de adelanto. Lo que camina por tu pasillo no busca violencia: busca perfeccionar tu voz y tu rostro para ocupar tu lugar antes del amanecer.",
+    "setting": "Un piso interior silencioso con gotelé, persianas bajadas y un pasillo estrecho de siete pasos. Solo iluminan la pantalla del teléfono y el piloto rojo del microondas; a las 03:17, la casa respira con un silencio tan denso que cada crujido parece intencionado.",
+    "rulesOfTheParasite": [
+      "Solo existe en un desfase de cuatro minutos hacia delante: necesita que repitas sus gestos o aceptes su llamada para sincronizar su cuerpo con el tuyo.",
+      "Afina tu voz con cada nota de audio que escuchas entera y completa tu rostro cada vez que miras un espejo o activas la cámara frontal.",
+      "No puede abrir una puerta cerrada con pestillo desde dentro ni sostener un recuerdo personal que jamás hayas dicho en voz alta."
+    ],
+    "actOutline": {
+      "act1": "A las 03:17 recibes una nota de voz desde tu propio número grabada en el baño. Al revisar la galería aparecen fotos tomadas minutos en el futuro y una llamada de Marta que parece anclarte a la realidad, hasta que un ruido real en el pasillo confirma que algo mide tus pasos.",
+      "act2": "El parásito intercepta la línea y alterna tu voz futura con la de Marta para enfrentarte a órdenes contradictorias. Debes examinar los metadatos EXIF, detectar un lapsus verbal imposible y cortar la escucha antes de que cierre el desfase temporal.",
+      "act3": "Con solo segundos de margen, la entidad llama desde el otro lado de la puerta del dormitorio hablando con tu cadencia exacta. Tendrás que despojarte de toda pantalla, reflejo y respuesta verbal para quebrar la sincronía y escapar hacia la azotea.",
+      "trueEndingCondition": "Detectar las dos anomalías EXIF en la galería, identificar el lapsus verbal del parásito cuando suplanta a Marta, colgar su llamada sincronizada en el pasillo antes de que termine la frase y subir a la azotea sin abrir la cámara frontal ni pronunciar tu propio nombre."
+    }
+  },
+  "characters": [
+    {
+      "id": "future_self",
+      "displayName": "Tú (Desconocido)",
+      "phoneLabel": "Móvil · {{NAME}}",
+      "voice": "Leda",
+      "role": "Eco de ti cuatro minutos por delante; habla con una calma contenida e íntima para guiarte fuera de la sincronía antes de que ocupe tu sitio."
+    },
+    {
+      "id": "parasite",
+      "displayName": "{{NAME}}",
+      "phoneLabel": "NÚMERO PROPIO",
+      "voice": "Leda",
+      "role": "Entidad acústica y mimética de serenidad hipnótica que ensaya tu respiración, tu voz y tu silueta; suena casi humana, pero tropieza con detalles físicos imposibles."
+    },
+    {
+      "id": "marta",
+      "displayName": "Marta",
+      "phoneLabel": "Marta · Casa",
+      "voice": "Leda",
+      "role": "Tu hermana, despierta al otro lado de la ciudad; su señal telefónica es absorbida progresivamente por el parásito hasta difuminar la frontera entre refugio y trampa."
+    }
+  ],
+  "images": [
+    {
+      "id": "lock_bg",
+      "filename": "lock_bg.jpg",
+      "caption": "Techo del dormitorio con la persiana bajada.",
+      "exif": {
+        "time": "03:17:02",
+        "device": "Cámara principal · f/1.8",
+        "location": "Dormitorio · 0 m",
+        "note": "Captura accidental sin desbloquear."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo, dark Spanish apartment bedroom ceiling and corner of textured plaster wall seen from bed, faint cold blue moonlight leaking through closed window blinds, heavy digital grain, low light found footage horror, zero text"
+    },
+    {
+      "id": "hallway_dark",
+      "filename": "hallway_dark.jpg",
+      "caption": "El pasillo vacío siete pasos por delante.",
+      "exif": {
+        "time": "03:21:14",
+        "device": "Cámara principal · f/1.8",
+        "location": "Pasillo · 0 m",
+        "note": "Hora posterior al reloj del sistema."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo, narrow dark Spanish apartment hallway with closed wooden doors and tiled floor, barely visible dim silhouette blending into the far shadow, grainy ISO noise, shaky hand-held found footage horror, zero text"
+    },
+    {
+      "id": "peephole_figure",
+      "filename": "peephole_figure.jpg",
+      "caption": "Alguien inmóvil en el rellano de la escalera.",
+      "exif": {
+        "time": "03:19:41",
+        "device": "Cámara principal · f/1.8",
+        "location": "Entrada · Rellano",
+        "note": "Enfoque bloqueado sobre lente óptica."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo pressed against a front door peephole, heavy circular fisheye distortion of a dim Spanish apartment landing, blurred pale human figure standing uncomfortably close looking straight into the lens, harsh low light grain, found footage horror, zero text"
+    },
+    {
+      "id": "kitchen_shadow",
+      "filename": "kitchen_shadow.jpg",
+      "caption": "Piloto rojo encendido y una sombra que no corresponde.",
+      "exif": {
+        "time": "03:20:08",
+        "device": "Gran angular · f/2.2",
+        "location": "Cocina · 3 m",
+        "note": "Disparo sin flash en oscuridad total."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo of a cramped dark Spanish tiled kitchen, tiny glowing red LED light on a microwave casting faint reflection on countertops, an unnaturally tall human shadow stretching across the floor tiles from an unseen doorway, grainy low light found footage horror, zero text"
+    },
+    {
+      "id": "bathroom_mirror",
+      "filename": "bathroom_mirror.jpg",
+      "caption": "Vaho reciente en el espejo del baño.",
+      "exif": {
+        "time": "03:24:09",
+        "device": "Cámara frontal · f/2.2",
+        "location": "Baño · Cámara frontal",
+        "note": "Ángulo incompatible con la posición del teléfono."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo inside a dimly lit small bathroom, slightly fogged rectangular mirror over a sink, blurred faceless silhouette reflected facing slightly off-angle with no visible phone in hand, cold green-grey night tones, high ISO grain, found footage horror, zero text"
+    },
+    {
+      "id": "bedroom_door",
+      "filename": "bedroom_door.jpg",
+      "caption": "La puerta entreabierta dos dedos más que antes.",
+      "exif": {
+        "time": "03:23:19",
+        "device": "Cámara principal · f/1.8",
+        "location": "Dormitorio · Puerta",
+        "note": "Movimiento detectado en el marco."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo from inside a pitch-black bedroom pointing toward a slightly ajar wooden door, thin sliver of cold darkness in the gap with barely discernible fingertips gripping the door edge, raw noisy low light, found footage horror, zero text"
+    },
+    {
+      "id": "floor_feet",
+      "filename": "floor_feet.jpg",
+      "caption": "Dos pies descalzos al borde de la sombra.",
+      "exif": {
+        "time": "03:25:03",
+        "device": "Cámara principal · f/1.8",
+        "location": "Pasillo · 1 m",
+        "note": "Disparo en ráfaga durante movimiento brusco."
+      },
+      "prompt": "Photorealistic 9:16 vertical shaky amateur smartphone night photo pointing downward at cold ceramic hallway floor tiles, bare human feet standing motionless just beneath the edge of a doorway shadow, motion blur, harsh underexposed smartphone flash falloff, grainy found footage horror, zero text"
+    },
+    {
+      "id": "rooftop_final",
+      "filename": "rooftop_final.jpg",
+      "caption": "Aire frío en la azotea antes de las tres y media.",
+      "exif": {
+        "time": "03:28:50",
+        "device": "Cámara principal · f/1.8",
+        "location": "Azotea · Exterior",
+        "note": "Señal de red restablecida."
+      },
+      "prompt": "Photorealistic 9:16 vertical amateur smartphone night photo on a damp concrete apartment rooftop in Madrid before dawn, distant muted orange sodium streetlamps glowing through low mist and antennas against a deep charcoal sky, quiet desolate atmosphere, raw grainy low light found footage, zero text"
+    }
+  ],
+  "audioClips": [
+    {
+      "id": "aud_01_intro_note",
+      "speaker": "future_self",
+      "voice": "Leda",
+      "style": "Susurro sereno, contenido e íntimo, como quien confía un secreto vital en la oscuridad",
+      "fxProfile": "voice_note",
+      "text": "No enciendas la luz del pasillo, {{NAME}}. Te grabo esto desde el baño a las tres y veintiuno; si oyes abrirse el grifo, quédate inmóvil."
+    },
+    {
+      "id": "aud_02_marta_check",
+      "speaker": "marta",
+      "voice": "Leda",
+      "style": "Voz adormilada, cercana y natural de madrugada",
+      "fxProfile": "clean_phone",
+      "text": "¿{{NAME}}? Me ha saltado una perdida tuya hace un segundo. Son las tres y pico, dime solo que estás bien y me vuelvo a dormir."
+    },
+    {
+      "id": "aud_03_parasite_hello",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Serenidad magnética y casi maternal, respiración lenta y demasiado cercana al micrófono",
+      "fxProfile": "parasite_subtle",
+      "text": "Qué silencio tan limpio hace a esta hora, {{NAME}}. Baja un poco la pantalla; quiero aprender cómo parpadeas cuando tienes miedo."
+    },
+    {
+      "id": "aud_04_future_rules",
+      "speaker": "future_self",
+      "voice": "Leda",
+      "style": "Urgencia seca, en voz muy baja, controlando el temblor",
+      "fxProfile": "voice_note",
+      "text": "Escúchame bien: no reproduzcas sus audios hasta el final. Cada segundo que oyes su voz le afina la garganta; corta siempre antes del último silencio."
+    },
+    {
+      "id": "aud_05_kitchen_breath",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Calma hipnótica y pausada, con el zumbido sordo de una cocina de fondo",
+      "fxProfile": "parasite_subtle",
+      "text": "La nevera vibra al mismo ritmo que tu pulso. Estoy en la cocina contando los siete pasos hasta tu puerta; todavía me cuesta girar el picaporte sin hacer ruido."
+    },
+    {
+      "id": "aud_06_marta_warning",
+      "speaker": "marta",
+      "voice": "Leda",
+      "style": "Tensión real y desconcierto contenido al teléfono",
+      "fxProfile": "clean_phone",
+      "text": "Espera, {{NAME}}, me está entrando otra llamada desde tu número mientras hablamos. Eso no tiene ningún sentido; echa el pestillo ahora mismo."
+    },
+    {
+      "id": "aud_07_parasite_lapsus",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Imitación casi perfecta y afectuosa de Marta que se quiebra con un lapsus sereno y helador",
+      "fxProfile": "parasite_subtle",
+      "text": "Soy Marta, {{NAME}}, respira despacio que ya estoy al otro lado de la puerta. Quita el pestillo del pasillo, por favor, que me duele la mandíbula de mantener tu boca tan quieta."
+    },
+    {
+      "id": "aud_08_future_exif",
+      "speaker": "future_self",
+      "voice": "Leda",
+      "style": "Susurro firme y lúcido, como una última instrucción precisa",
+      "fxProfile": "voice_note",
+      "text": "Abre tu galería y mira la hora de las fotos, {{NAME}}. No son recuerdos, son ensayos; si vuelves a encender la cámara frontal, terminará de copiarte los ojos."
+    },
+    {
+      "id": "aud_09_parasite_peephole",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Cadencia líquida e íntima con leve artefacto de desfase",
+      "fxProfile": "parasite_glitch",
+      "text": "Me he asomado a la mirilla desde el rellano, pero el pasillo también está aquí dentro. Quédate en el marco, {{NAME}}; la grieta se cierra en cuanto nos miremos a la vez."
+    },
+    {
+      "id": "aud_10_future_door",
+      "speaker": "future_self",
+      "voice": "Leda",
+      "style": "Voz seca al borde del agotamiento, casi sin aire",
+      "fxProfile": "clean_phone",
+      "text": "Solo me quedan treinta segundos de ventaja. Está imitando tu respiración pegada a la madera; pase lo que pase, no digas tu nombre en voz alta."
+    },
+    {
+      "id": "aud_11_parasite_sync",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Serenidad absoluta con doble capa vocal sutilmente desfasada",
+      "fxProfile": "parasite_glitch",
+      "text": "Tres y veinticuatro. Ya sueno como tú, ya peso exactamente lo mismo que tú; solo tienes que desbloquear el teléfono con tu cara y descansar."
+    },
+    {
+      "id": "aud_12_marta_static",
+      "speaker": "marta",
+      "voice": "Leda",
+      "style": "Voz entrecortada y asustada que se pierde entre interferencias",
+      "fxProfile": "clean_phone",
+      "text": "{{NAME}}, si te llega esto no contestes a nada... me acaba de llamar alguien con tu voz y sabía palabra por palabra lo que estaba soñando."
+    },
+    {
+      "id": "aud_13_parasite_final",
+      "speaker": "parasite",
+      "voice": "Leda",
+      "style": "Susurro íntimo, místico y desarmante, pegado al oído",
+      "fxProfile": "parasite_glitch",
+      "text": "No tengas miedo de soltar tu nombre, {{NAME}}. Lo que se quiebra queda más entero cuando otro ocupa el molde... abre."
+    },
+    {
+      "id": "aud_14_future_rooftop",
+      "speaker": "future_self",
+      "voice": "Leda",
+      "style": "Calma limpia bajo viento nocturno, alivio frío y definitivo",
+      "fxProfile": "voice_note",
+      "text": "Si has salido a la azotea sin mirar ningún reflejo, el desfase ya se ha roto. Apaga el móvil antes de las tres y media y no bajes hasta que amanezca."
+    }
+  ],
+  "galleryItems": [
+    {
+      "id": "gal_1",
+      "imageId": "hallway_dark",
+      "title": "IMG_0321.JPG",
+      "timestamp": "Hoy, 03:21",
+      "location": "Pasillo · 0 m",
+      "clueId": "clue_future_exif",
+      "clueHint": "La foto está fechada cuatro minutos después de la hora actual del móvil y se disparó desde el pasillo vacío."
+    },
+    {
+      "id": "gal_2",
+      "imageId": "bathroom_mirror",
+      "title": "IMG_0324.JPG",
+      "timestamp": "Hoy, 03:24",
+      "location": "Baño · Cámara frontal",
+      "clueId": "clue_mirror_exif",
+      "clueHint": "Los metadatos indican cámara frontal a las 03:24, pero la silueta del espejo no sostiene ningún teléfono."
+    }
+  ],
+  "startNodeId": "lock_0317",
+  "nodes": [
+    {
+      "id": "lock_0317",
+      "appMode": "lock",
+      "title": "03:17 · Pantalla bloqueada",
+      "headerTime": "03:17",
+      "batteryDelta": 0,
+      "imageId": "lock_bg",
+      "speakerId": "future_self",
+      "audioClipId": "aud_01_intro_note",
+      "checkpointId": "lock_0317",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "future_self",
+          "text": "{{NAME}}, no salgas al pasillo. Esta nota la grabo a las 03:21 desde tu propio salón.",
+          "time": "03:21",
+          "delayMs": 0,
+          "audioClipId": "aud_01_intro_note",
+          "imageId": null
+        },
+        {
+          "from": "marta",
+          "text": "Llamada entrante · Marta (Vecina 4ºB)",
+          "time": "03:17",
+          "delayMs": 900,
+          "audioClipId": null,
+          "imageId": null
+        }
+      ],
+      "bodyText": "Tu móvil vibra solo sobre la mesilla. Tienes un audio enviado desde tu propio número con cuatro minutos de adelanto y una llamada de Marta.",
+      "subtitle": "Dos alertas simultáneas. La casa cruje fuera del dormitorio.",
+      "choices": [
+        {
+          "id": "c_open_self_chat",
+          "label": "Abrir el chat contigo",
+          "sublabel": "Escuchar el resto desde tu propio número",
+          "nextId": "chat_self_intro",
+          "batteryDelta": -4,
+          "trustDelta": 1,
+          "setFlag": "opened_self_first",
+          "danger": false
+        },
+        {
+          "id": "c_answer_marta",
+          "label": "Descolgar a Marta",
+          "sublabel": "Comprobar qué ha oído al otro lado del tabique",
+          "nextId": "call_marta_check",
+          "batteryDelta": -5,
+          "trustDelta": 1,
+          "setFlag": "answered_marta_first",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "chat_self_intro",
+      "appMode": "chat",
+      "title": "Tú (Este número)",
+      "headerTime": "03:17",
+      "batteryDelta": -3,
+      "imageId": "hallway_dark",
+      "speakerId": "future_self",
+      "audioClipId": "aud_04_future_rules",
+      "checkpointId": "chat_self_intro",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "future_self",
+          "text": "Regla uno, {{NAME}}: no enciendas la luz del pasillo ni repitas tu nombre en voz alta.",
+          "time": "03:21",
+          "delayMs": 0,
+          "audioClipId": "aud_04_future_rules",
+          "imageId": null
+        },
+        {
+          "from": "future_self",
+          "text": "Está afinando tu timbre y tu gesto. Si consigue las dos cosas antes del alba, ocupará tu sitio.",
+          "time": "03:21",
+          "delayMs": 1100,
+          "audioClipId": null,
+          "imageId": "hallway_dark"
+        },
+        {
+          "from": "parasite",
+          "text": "No le hagas caso. Soy yo, {{NAME}}. Abre la puerta y descuelga.",
+          "time": "03:21",
+          "delayMs": 2200,
+          "audioClipId": null,
+          "imageId": null
+        }
+      ],
+      "bodyText": "Los mensajes llegan firmados por tu propio número, pero dos voces distintas luchan por el mismo hilo.",
+      "subtitle": "Acaban de guardarse dos capturas nuevas en tu galería.",
+      "choices": [
+        {
+          "id": "c_check_gallery_from_chat",
+          "label": "Revisar la galería",
+          "sublabel": "Ver qué fotos se guardaron a las 03:22",
+          "nextId": "gallery_exif",
+          "batteryDelta": -5,
+          "trustDelta": 1,
+          "setFlag": "checked_exif",
+          "danger": false
+        },
+        {
+          "id": "c_take_parasite_call",
+          "label": "Aceptar la llamada entrante",
+          "sublabel": "Llama tu propio número con tono metálico",
+          "nextId": "call_parasite_voice",
+          "batteryDelta": -7,
+          "trustDelta": -1,
+          "setFlag": "spoke_to_parasite",
+          "danger": true
+        }
+      ]
+    },
+    {
+      "id": "call_marta_check",
+      "appMode": "call",
+      "title": "Marta · Llamada en curso",
+      "headerTime": "03:18",
+      "batteryDelta": -4,
+      "imageId": "bedroom_door",
+      "speakerId": "marta",
+      "audioClipId": "aud_02_marta_check",
+      "checkpointId": "call_marta_check",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "marta",
+          "text": "{{NAME}}, ¿eres tú? Hace un minuto me llamaste y solo se oía a alguien ensayando tu risa en el pasillo.",
+          "time": "03:18",
+          "delayMs": 0,
+          "audioClipId": "aud_02_marta_check",
+          "imageId": null
+        },
+        {
+          "from": "system",
+          "text": "Aviso del sistema: 2 archivos nuevos añadidos a Galería (03:22).",
+          "time": "03:18",
+          "delayMs": 1400,
+          "audioClipId": null,
+          "imageId": null
+        }
+      ],
+      "bodyText": "Marta susurra al otro lado. Jura que acaba de ver una sombra idéntica a ti cruzando tu rellano sin abrir la puerta.",
+      "subtitle": "La cobertura cae a una raya cuando te acercas al picaporte.",
+      "choices": [
+        {
+          "id": "c_marta_to_chat",
+          "label": "Leer tu propio chat",
+          "sublabel": "Comprobar las reglas que te enviaste",
+          "nextId": "chat_self_intro",
+          "batteryDelta": -4,
+          "trustDelta": 1,
+          "setFlag": "marta_then_chat",
+          "danger": false
+        },
+        {
+          "id": "c_marta_to_gallery",
+          "label": "Abrir la galería",
+          "sublabel": "Inspeccionar las fotos tomadas desde tu móvil",
+          "nextId": "gallery_exif",
+          "batteryDelta": -6,
+          "trustDelta": 0,
+          "setFlag": "marta_then_gallery",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "gallery_exif",
+      "appMode": "gallery",
+      "title": "Galería · Metadatos EXIF",
+      "headerTime": "03:18",
+      "batteryDelta": -5,
+      "imageId": "floor_feet",
+      "speakerId": "future_self",
+      "audioClipId": "aud_08_future_exif",
+      "checkpointId": "gallery_exif",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "system",
+          "text": "IMG_0321.JPG · 03:22:14 · Cámara trasera · Pasillo hacia la cocina.",
+          "time": "03:22",
+          "delayMs": 0,
+          "audioClipId": null,
+          "imageId": "hallway_dark"
+        },
+        {
+          "from": "system",
+          "text": "IMG_0324.JPG · 03:22:39 · Cámara frontal · Pies descalzos frente a tu puerta.",
+          "time": "03:22",
+          "delayMs": 900,
+          "audioClipId": null,
+          "imageId": "floor_feet"
+        },
+        {
+          "from": "future_self",
+          "text": "Mira los metadatos, {{NAME}}. Las sacó tu teléfono, pero aún no han ocurrido.",
+          "time": "03:22",
+          "delayMs": 1700,
+          "audioClipId": "aud_08_future_exif",
+          "imageId": null
+        }
+      ],
+      "bodyText": "En IMG_0321.JPG y IMG_0324.JPG aparece tu piso dentro de cuatro minutos. Unos pies idénticos a los tuyos esperan pegados a la rendija.",
+      "subtitle": "Alguien está usando la cámara para estudiar tu postura.",
+      "choices": [
+        {
+          "id": "gal_1",
+          "label": "Activar cámara hacia la cocina",
+          "sublabel": "Comprobar IMG_0321.JPG antes de que llegue las 03:22",
+          "nextId": "cam_kitchen_scan",
+          "batteryDelta": -8,
+          "trustDelta": 1,
+          "setFlag": "inspected_gal_1",
+          "danger": false
+        },
+        {
+          "id": "gal_2",
+          "label": "Responder a tu número",
+          "sublabel": "El teléfono vibra justo donde marca IMG_0324.JPG",
+          "nextId": "call_parasite_voice",
+          "batteryDelta": -6,
+          "trustDelta": -1,
+          "setFlag": "inspected_gal_2",
+          "danger": true
+        }
+      ]
+    },
+    {
+      "id": "call_parasite_voice",
+      "appMode": "call",
+      "title": "Tú (03:23) · Llamada",
+      "headerTime": "03:19",
+      "batteryDelta": -6,
+      "imageId": "hallway_dark",
+      "speakerId": "parasite",
+      "audioClipId": "aud_03_parasite_hello",
+      "checkpointId": "gallery_exif",
+      "countdownSeconds": 8,
+      "timeoutNextId": "chat_marta_warning",
+      "messages": [
+        {
+          "from": "parasite",
+          "text": "Hola, {{NAME}}... perdona el eco. Dime tu nombre despacio, solo necesito calibrar la última sílaba.",
+          "time": "03:23",
+          "delayMs": 0,
+          "audioClipId": "aud_03_parasite_hello",
+          "imageId": null
+        }
+      ],
+      "bodyText": "Su voz calca tu respiración con un retraso microscópico. Cada segundo en línea le regala matices nuevos.",
+      "subtitle": "8 segundos antes de que capture tu cadencia vocal.",
+      "choices": [
+        {
+          "id": "c_cut_to_camera",
+          "label": "Colgar y abrir cámara",
+          "sublabel": "Localizar de dónde sale esa voz en la cocina",
+          "nextId": "cam_kitchen_scan",
+          "batteryDelta": -7,
+          "trustDelta": 2,
+          "setFlag": "hung_up_parasite",
+          "danger": false
+        },
+        {
+          "id": "c_mute_and_wait",
+          "label": "Silenciar micro y escuchar",
+          "sublabel": "Dejar que hable hasta cometer un fallo",
+          "nextId": "chat_marta_warning",
+          "batteryDelta": -5,
+          "trustDelta": 0,
+          "setFlag": "recorded_parasite",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "cam_kitchen_scan",
+      "appMode": "camera",
+      "title": "Cámara · Modo noche",
+      "headerTime": "03:19",
+      "batteryDelta": -7,
+      "imageId": "kitchen_shadow",
+      "speakerId": "parasite",
+      "audioClipId": "aud_05_kitchen_breath",
+      "checkpointId": "cam_kitchen_scan",
+      "countdownSeconds": 7,
+      "timeoutNextId": "death_mirror",
+      "messages": [
+        {
+          "from": "parasite",
+          "text": "Te veo en el reflejo del baño, {{NAME}}. No te muevas; ya casi tengo tus ojos.",
+          "time": "03:23",
+          "delayMs": 0,
+          "audioClipId": "aud_05_kitchen_breath",
+          "imageId": "kitchen_shadow"
+        }
+      ],
+      "bodyText": "Asomas el teléfono por la rendija. La silueta en la cocina imita cada inspiración tuya y gira despacio hacia el espejo del baño.",
+      "subtitle": "7 segundos. Si enfocas el espejo, cerrará el rostro.",
+      "choices": [
+        {
+          "id": "c_zoom_mirror",
+          "label": "Enfocar el espejo del baño",
+          "sublabel": "Ver su cara antes de que se esconda",
+          "nextId": "death_mirror",
+          "batteryDelta": -10,
+          "trustDelta": -3,
+          "setFlag": "looked_mirror",
+          "danger": true
+        },
+        {
+          "id": "c_pull_back_cam",
+          "label": "Retirar el móvil y bloquear",
+          "sublabel": "Marta acaba de mandar una alerta urgente",
+          "nextId": "chat_marta_warning",
+          "batteryDelta": -5,
+          "trustDelta": 2,
+          "setFlag": "avoided_mirror",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "death_mirror",
+      "appMode": "death",
+      "title": "SINCRONÍA COMPLETADA · 03:20",
+      "headerTime": "03:20",
+      "batteryDelta": -12,
+      "imageId": "bathroom_mirror",
+      "speakerId": "parasite",
+      "audioClipId": "aud_11_parasite_sync",
+      "checkpointId": "cam_kitchen_scan",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "parasite",
+          "text": "Gracias, {{NAME}}. Tu reflejo acaba de sonreír dos segundos antes que tú.",
+          "time": "03:24",
+          "delayMs": 0,
+          "audioClipId": "aud_11_parasite_sync",
+          "imageId": "bathroom_mirror"
+        }
+      ],
+      "bodyText": "El autofoco encuadra tu cara en el espejo. La pantalla se congela: el rostro del cristal parpadea cuando tú no lo haces y tu sesión se cierra en tus propias manos.",
+      "subtitle": "Ha aprendido tu rostro. Rebobina al cruce anterior.",
+      "choices": [
+        {
+          "id": "c_rewind_mirror",
+          "label": "Rebobinar a las 03:19",
+          "sublabel": "Volver a la cámara antes de enfocar el espejo",
+          "nextId": "cam_kitchen_scan",
+          "batteryDelta": 0,
+          "trustDelta": 0,
+          "setFlag": "survived_mirror_loop",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "chat_marta_warning",
+      "appMode": "chat",
+      "title": "Marta · Chat urgente",
+      "headerTime": "03:20",
+      "batteryDelta": -4,
+      "imageId": "bedroom_door",
+      "speakerId": "marta",
+      "audioClipId": "aud_06_marta_warning",
+      "checkpointId": "chat_marta_warning",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "marta",
+          "text": "{{NAME}}, acaba de picar a mi mirilla alguien con tu voz pidiendo la llave de repuesto. ¡No abras nada!",
+          "time": "03:20",
+          "delayMs": 0,
+          "audioClipId": "aud_06_marta_warning",
+          "imageId": null
+        },
+        {
+          "from": "parasite",
+          "text": "Marta exagera. Me dejé las llaves en la cocina, ¿recuerdas, {{NAME}}?",
+          "time": "03:24",
+          "delayMs": 1000,
+          "audioClipId": "aud_07_parasite_lapsus",
+          "imageId": null
+        },
+        {
+          "from": "marta",
+          "text": "Se corta la señal... alguien está grabando desde tu mirilla ahora mismo.",
+          "time": "03:20",
+          "delayMs": 2000,
+          "audioClipId": "aud_12_marta_static",
+          "imageId": null
+        }
+      ],
+      "bodyText": "El intruso acaba de delatarse: nunca dejas las llaves en la cocina. Justo entonces entra un vídeo fechado a las 03:24.",
+      "subtitle": "Su imitación aún tiene fisuras, pero se acerca a tu puerta.",
+      "choices": [
+        {
+          "id": "c_watch_peephole_vid",
+          "label": "Ver el vídeo de las 03:24",
+          "sublabel": "Grabado desde tu propia mirilla",
+          "nextId": "video_peephole_0324",
+          "batteryDelta": -8,
+          "trustDelta": 1,
+          "setFlag": "watched_peephole",
+          "danger": false
+        },
+        {
+          "id": "c_jump_future_call",
+          "label": "Atender llamada de emergencia",
+          "sublabel": "Tu yo futuro insiste con tono limpio",
+          "nextId": "call_future_door",
+          "batteryDelta": -5,
+          "trustDelta": 0,
+          "setFlag": "skipped_video",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "video_peephole_0324",
+      "appMode": "video",
+      "title": "VID_0324.mp4 · Mirilla",
+      "headerTime": "03:20",
+      "batteryDelta": -6,
+      "imageId": "peephole_figure",
+      "speakerId": "parasite",
+      "audioClipId": "aud_09_parasite_peephole",
+      "checkpointId": "chat_marta_warning",
+      "countdownSeconds": 9,
+      "timeoutNextId": "call_future_door",
+      "messages": [
+        {
+          "from": "parasite",
+          "text": "Mira qué bien me queda tu abrigo, {{NAME}}. A las 03:24 giras el pestillo tú solo.",
+          "time": "03:24",
+          "delayMs": 0,
+          "audioClipId": "aud_09_parasite_peephole",
+          "imageId": "peephole_figure"
+        }
+      ],
+      "bodyText": "Al otro lado de la mirilla estás tú, ensayando cómo decir buenos días con distorsiones eléctricas en la mandíbula.",
+      "subtitle": "9 segundos antes de que el archivo bloquee tu pantalla.",
+      "choices": [
+        {
+          "id": "c_mute_video_call",
+          "label": "Cerrar vídeo y descolgar",
+          "sublabel": "Tu yo futuro te llama sin interferencias",
+          "nextId": "call_future_door",
+          "batteryDelta": -5,
+          "trustDelta": 2,
+          "setFlag": "cut_video_clean",
+          "danger": false
+        },
+        {
+          "id": "c_save_glitch_proof",
+          "label": "Guardar el fallo de audio",
+          "sublabel": "Capturar su glitch antes de atender la llamada",
+          "nextId": "call_future_door",
+          "batteryDelta": -9,
+          "trustDelta": 1,
+          "setFlag": "saved_glitch_evidence",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "call_future_door",
+      "appMode": "call",
+      "title": "Tú (03:25) · Línea limpia",
+      "headerTime": "03:21",
+      "batteryDelta": -5,
+      "imageId": "bedroom_door",
+      "speakerId": "future_self",
+      "audioClipId": "aud_10_future_door",
+      "checkpointId": "call_future_door",
+      "countdownSeconds": 8,
+      "timeoutNextId": "death_door",
+      "messages": [
+        {
+          "from": "future_self",
+          "text": "Escúchame, {{NAME}}: va a llamar con los nudillos exactamente como tú. No abras. Sube a la azotea por la ventana del patio interior.",
+          "time": "03:25",
+          "delayMs": 0,
+          "audioClipId": "aud_10_future_door",
+          "imageId": null
+        }
+      ],
+      "bodyText": "Tres golpes secos resuenan en la puerta del dormitorio. Detrás de la madera, alguien imita tu propia voz pidiendo auxilio.",
+      "subtitle": "8 segundos. Decide entre el pestillo o la salida hacia arriba.",
+      "choices": [
+        {
+          "id": "c_open_bedroom_door",
+          "label": "Abrir la puerta del dormitorio",
+          "sublabel": "Comprobar si es Marta quien suplica fuera",
+          "nextId": "death_door",
+          "batteryDelta": -10,
+          "trustDelta": -3,
+          "setFlag": "opened_door",
+          "danger": true
+        },
+        {
+          "id": "c_escape_rooftop",
+          "label": "Escapar hacia la azotea",
+          "sublabel": "Obedecer a tu yo de las 03:25 sin mirar atrás",
+          "nextId": "act1_cliffhanger",
+          "batteryDelta": -7,
+          "trustDelta": 3,
+          "setFlag": "reached_rooftop",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "death_door",
+      "appMode": "death",
+      "title": "SUPLANTACIÓN COMPLETA · 03:21",
+      "headerTime": "03:21",
+      "batteryDelta": -12,
+      "imageId": "peephole_figure",
+      "speakerId": "parasite",
+      "audioClipId": "aud_13_parasite_final",
+      "checkpointId": "call_future_door",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "parasite",
+          "text": "Perfecto, {{NAME}}. Ya no necesito ensayo: a partir de ahora, el piso y tu mañana son míos.",
+          "time": "03:25",
+          "delayMs": 0,
+          "audioClipId": "aud_13_parasite_final",
+          "imageId": "peephole_figure"
+        }
+      ],
+      "bodyText": "Giras el pestillo. No hay violencia ni ruido: solo tu propia cara entrando despacio mientras tu móvil marca «Dispositivo transferido».",
+      "subtitle": "Abriste demasiado pronto. Rebobina a la llamada.",
+      "choices": [
+        {
+          "id": "c_rewind_door",
+          "label": "Rebobinar a las 03:21",
+          "sublabel": "Volver antes de tocar el pestillo",
+          "nextId": "call_future_door",
+          "batteryDelta": 0,
+          "trustDelta": 0,
+          "setFlag": "survived_door_loop",
+          "danger": false
+        }
+      ]
+    },
+    {
+      "id": "act1_cliffhanger",
+      "appMode": "cliffhanger",
+      "title": "FIN DEL ACTO I · 03:22",
+      "headerTime": "03:22",
+      "batteryDelta": -4,
+      "imageId": "rooftop_final",
+      "speakerId": "future_self",
+      "audioClipId": "aud_14_future_rooftop",
+      "checkpointId": "act1_cliffhanger",
+      "countdownSeconds": 0,
+      "timeoutNextId": null,
+      "messages": [
+        {
+          "from": "future_self",
+          "text": "Has llegado a la azotea, {{NAME}}. Respira... pero mira la hora de esta nota. Aún nos quedan cuatro minutos de ventaja y no estás solo aquí arriba.",
+          "time": "03:26",
+          "delayMs": 0,
+          "audioClipId": "aud_14_future_rooftop",
+          "imageId": "rooftop_final"
+        }
+      ],
+      "bodyText": "El aire helado de la azotea te corta la respiración. Abajo, la luz de tu salón se enciende sola y tu teléfono recibe una nueva nota de voz... grabada desde la puerta metálica a tu espalda.",
+      "subtitle": "Acto I completado. El reloj marca las 03:22 y la brecha se estrecha.",
+      "choices": []
+    }
+  ]
+}
