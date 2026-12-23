@@ -154,7 +154,7 @@ export function BedroomScene({
     gl.shadowMap.enabled = true;
     gl.shadowMap.type = THREE.PCFSoftShadowMap;
     scene.background = new THREE.Color('#020307');
-    scene.fog = new THREE.FogExp2('#03050b', 0.042);
+    scene.fog = new THREE.FogExp2('#0c1220', 0.018);
   }, [gl, scene]);
 
   useEffect(() => {
@@ -376,8 +376,8 @@ export function BedroomScene({
         shakeIntensity={shakeIntensity}
       />
 
-      <ambientLight intensity={0.075} color="#1c2740" />
-      <hemisphereLight args={['#1d2d4a', '#16110e', 0.14]} />
+      <ambientLight intensity={0.46} color="#4d6490" />
+      <hemisphereLight args={['#6e90c8', '#423226', 0.72]} />
 
       <Environment resolution={256} frames={1}>
         <Lightformer
@@ -420,7 +420,7 @@ export function BedroomScene({
         position={[3.55, 2.55, -0.52]}
         target={moonTarget}
         color="#8eb8f2"
-        intensity={blindsOpen ? 5.2 : 0.7}
+        intensity={blindsOpen ? 12.0 : 4.5}
         angle={0.56}
         penumbra={0.62}
         distance={11}
@@ -1190,7 +1190,7 @@ export function BedroomScene({
             ref={lampLightRef}
             position={[0, 0.25, 0]}
             color="#ffac5c"
-            intensity={lampOn ? 2.15 : 0}
+            intensity={lampOn ? 6.8 : 0}
             distance={6.8}
             decay={1.8}
             castShadow
@@ -1335,12 +1335,17 @@ export function BedroomScene({
             toneMapped={false}
           />
         </mesh>
+        {/* Generous invisible collider so the 3D phone is effortless to click/tap */}
+        <mesh position={[0, 0.04, 0]}>
+          <boxGeometry args={[0.28, 0.14, 0.34]} />
+          <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
+        </mesh>
         <pointLight
           ref={phoneLightRef}
-          position={[0, 0.06, 0]}
+          position={[0, 0.08, 0]}
           color="#9ec9ff"
-          intensity={phoneBuzzing ? 0.55 : 0.1}
-          distance={1.6}
+          intensity={phoneBuzzing ? 1.1 : 0.35}
+          distance={2.2}
           decay={2}
         />
       </group>
@@ -1518,7 +1523,7 @@ export function BedroomScene({
           ref={ceilingLightRef}
           position={[0, -0.34, 0]}
           color="#ffe0b2"
-          intensity={ceilingOn ? 3.2 : 0}
+          intensity={ceilingOn ? 9.5 : 0}
           distance={9.5}
           decay={1.6}
           castShadow
@@ -1809,7 +1814,7 @@ export function BedroomScene({
           modulationOffset={0.15}
         />
         <Noise opacity={0.045} />
-        <Vignette eskil={false} offset={0.28} darkness={0.78} />
+        <Vignette eskil={false} offset={0.28} darkness={0.42} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </>

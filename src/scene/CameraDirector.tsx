@@ -142,6 +142,8 @@ export function CameraDirector(props: CameraDirectorProps): null {
 
   const isDraggingRef = useRef(false);
   const activePointerIdRef = useRef<number | null>(null);
+  const pointerStartXRef = useRef(0);
+  const pointerStartYRef = useRef(0);
   const lastPointerXRef = useRef(0);
   const lastPointerYRef = useRef(0);
 
@@ -268,35 +270,55 @@ export function CameraDirector(props: CameraDirectorProps): null {
     const domElement = gl.domElement;
 
     const handlePointerDown = (event: PointerEvent): void => {
-      if (modeRef.current !== 'free' || isDraggingRef.current) {
+      if (modeRef.current !== 'free' || activePointerIdRef.current !== null) {
         return;
       }
       if (event.pointerType === 'mouse' && event.button !== 0) {
         return;
       }
 
-      isDraggingRef.current = true;
+      isDraggingRef.current = false;
       activePointerIdRef.current = event.pointerId;
+      pointerStartXRef.current = event.clientX;
+      pointerStartYRef.current = event.clientY;
       lastPointerXRef.current = event.clientX;
       lastPointerYRef.current = event.clientY;
-      autoLookActiveRef.current = false;
-      velYawRef.current = 0;
-      velPitchRef.current = 0;
-
-      try {
-        domElement.setPointerCapture(event.pointerId);
-      } catch {
-        // Ignore capture errors for synthetic or detached pointer events
-      }
     };
 
     const handlePointerMove = (event: PointerEvent): void => {
-      if (!isDraggingRef.current || event.pointerId !== activePointerIdRef.current) {
+      if (activePointerIdRef.current === null || event.pointerId !== activePointerIdRef.current) {
         return;
       }
       if (modeRef.current !== 'free') {
         isDraggingRef.current = false;
         activePointerIdRef.current = null;
+        try {
+          if (domElement.hasPointerCapture(event.pointerId)) {
+            domElement.releasePointerCapture(event.pointerId);
+          }
+        } catch {
+          // Ignore release errors
+        }
+        return;
+      }
+
+      if (!isDraggingRef.current) {
+        const totalDx = event.clientX - pointerStartXRef.current;
+        const totalDy = event.clientY - pointerStartYRef.current;
+        if (Math.hypot(totalDx, totalDy) <= 6) {
+          return;
+        }
+        isDraggingRef.current = true;
+        autoLookActiveRef.current = false;
+        velYawRef.current = 0;
+        velPitchRef.current = 0;
+        lastPointerXRef.current = event.clientX;
+        lastPointerYRef.current = event.clientY;
+        try {
+          domElement.setPointerCapture(event.pointerId);
+        } catch {
+          // Ignore capture errors for synthetic or detached pointer events
+        }
         return;
       }
 
@@ -340,14 +362,14 @@ export function CameraDirector(props: CameraDirectorProps): null {
 
     domElement.addEventListener('pointerdown', handlePointerDown);
     domElement.addEventListener('pointermove', handlePointerMove);
-    domElement.addEventListener('pointerup', endDrag);
-    domElement.addEventListener('pointercancel', endDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     return () => {
       domElement.removeEventListener('pointerdown', handlePointerDown);
       domElement.removeEventListener('pointermove', handlePointerMove);
-      domElement.removeEventListener('pointerup', endDrag);
-      domElement.removeEventListener('pointercancel', endDrag);
+      window.removeEventListener('pointerup', endDrag);
+      window.removeEventListener('pointercancel', endDrag);
     };
   }, [gl]);
 

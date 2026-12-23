@@ -1059,10 +1059,10 @@ export function App() {
                 {nodeClip ? <Phone size={28} /> : <PhoneIncoming size={28} />}
               </div>
               <h2 className="call-name">
-                {nodeSpeaker ? nodeSpeaker.displayName : t(currentNode.title)}
+                {nodeSpeaker ? t(nodeSpeaker.displayName) : t(currentNode.title)}
               </h2>
               <p className="call-label">
-                {nodeSpeaker ? nodeSpeaker.phoneLabel : t(currentNode.subtitle)}
+                {nodeSpeaker ? t(nodeSpeaker.phoneLabel) : t(currentNode.subtitle)}
               </p>
               <div className="call-status">
                 <VoiceWave active={isVoicePlaying || !nodeClip} />

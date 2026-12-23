@@ -106,65 +106,14 @@ class AudioEngine {
     return promise;
   }
 
-  private routeVoiceFx(ctx: AudioContext, src: MediaElementAudioSourceNode, fx: FxProfile): void {
+  private routeVoiceFx(ctx: AudioContext, src: MediaElementAudioSourceNode, _fx: FxProfile): void {
+    void _fx;
     const out = this.masterGain;
     if (!out) return;
-    const nodes: AudioNode[] = [src];
-    if (fx === "clean_phone") {
-      const hp = ctx.createBiquadFilter();
-      const lp = ctx.createBiquadFilter();
-      hp.type = "highpass";
-      hp.frequency.value = 300;
-      lp.type = "lowpass";
-      lp.frequency.value = 3400;
-      src.connect(hp).connect(lp).connect(out);
-      nodes.push(hp, lp);
-    } else if (fx === "voice_note") {
-      const shelf = ctx.createBiquadFilter();
-      const lp = ctx.createBiquadFilter();
-      shelf.type = "lowshelf";
-      shelf.frequency.value = 220;
-      shelf.gain.value = 4.5;
-      lp.type = "lowpass";
-      lp.frequency.value = 5600;
-      src.connect(shelf).connect(lp).connect(out);
-      nodes.push(shelf, lp);
-    } else if (fx === "parasite_subtle") {
-      const delay = ctx.createDelay(0.1);
-      const wet = ctx.createGain();
-      const hp = ctx.createBiquadFilter();
-      delay.delayTime.value = 0.028;
-      wet.gain.value = 0.36;
-      hp.type = "highpass";
-      hp.frequency.value = 420;
-      src.connect(out);
-      src.connect(delay).connect(hp).connect(wet).connect(out);
-      nodes.push(delay, hp, wet);
-    } else {
-      const bp = ctx.createBiquadFilter();
-      const delay = ctx.createDelay(0.15);
-      const fb = ctx.createGain();
-      const wet = ctx.createGain();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
-      bp.type = "bandpass";
-      bp.frequency.value = 1450;
-      bp.Q.value = 2.4;
-      delay.delayTime.value = 0.045;
-      fb.gain.value = 0.42;
-      wet.gain.value = 0.55;
-      lfo.type = "sine";
-      lfo.frequency.value = 7.5;
-      lfoGain.gain.value = 0.004;
-      lfo.connect(lfoGain).connect(delay.delayTime);
-      lfo.start();
-      src.connect(bp).connect(out);
-      bp.connect(delay).connect(wet).connect(out);
-      delay.connect(fb).connect(delay);
-      this.voiceLfo = lfo;
-      nodes.push(bp, delay, fb, wet, lfo, lfoGain);
-    }
-    this.voiceNodes = nodes;
+    const voiceGain = ctx.createGain();
+    voiceGain.gain.value = 1.0;
+    src.connect(voiceGain).connect(out);
+    this.voiceNodes = [src, voiceGain];
   }
 
   public async playVoice(clipId: string, fxProfile: FxProfile, onEnded?: () => void): Promise<void> {
@@ -195,6 +144,7 @@ class AudioEngine {
 
     if (seq !== this.voiceSeq || this.voiceEl !== el) return;
     el.currentTime = 0;
+    el.volume = 1.0;
     el.playbackRate = 1.0;
     el.preservesPitch = true;
     el.mozPreservesPitch = true;
