@@ -88,7 +88,7 @@ const getImageSrc = (img: StoryImage): string => {
     return img.filename;
   }
   if (img.filename.startsWith("images/")) {
-    return `/${img.filename}`;
+    return `${import.meta.env.BASE_URL}${img.filename}`;
   }
   return `${import.meta.env.BASE_URL}images/${img.filename}`;
 };
@@ -318,7 +318,6 @@ export function App() {
     setTension((prev) => Math.max(prev, 0.68));
 
     audioEngine.playDoorKnock(3);
-    audioEngine.haptic([90, 80, 90, 80, 120]);
 
     const voiceId = clipMap.has("aud_09_parasite_peephole")
       ? "aud_09_parasite_peephole"
@@ -429,6 +428,12 @@ export function App() {
           triggerKnockCutscene();
         }
       }, 1100);
+      return () => {
+        if (autoKnockTimerRef.current !== null) {
+          window.clearTimeout(autoKnockTimerRef.current);
+          autoKnockTimerRef.current = null;
+        }
+      };
     }
   }, [
     currentNode.appMode,
@@ -563,6 +568,7 @@ export function App() {
   }, [chatReady, currentNode, game.started, isRewinding, navigateToNode, phoneOpen]);
 
   const handleClosePhone = useCallback(() => {
+    if (isRewinding || currentNode.appMode === "death") return;
     audioEngine.playTap();
     stopVoice();
     audioEngine.stopRing();
@@ -760,7 +766,6 @@ export function App() {
             triggerHallwayCutscene();
           } else {
             audioEngine.playDoorKnock(1);
-            audioEngine.haptic([40, 40, 60]);
             setShakeIntensity(0.035);
             if (shakeResetTimerRef.current !== null) {
               window.clearTimeout(shakeResetTimerRef.current);
@@ -1251,12 +1256,12 @@ export function App() {
                     {img && (
                       <img
                         src={getImageSrc(img)}
-                        alt={item.title}
+                        alt={t(item.title)}
                         className="gallery-thumb"
                       />
                     )}
                     <div className="gallery-card-meta">
-                      <span className="gallery-card-title">{item.title}</span>
+                      <span className="gallery-card-title">{t(item.title)}</span>
                       <span className="gallery-card-time">
                         {item.timestamp}
                       </span>
@@ -1742,7 +1747,7 @@ export function App() {
               className="exif-modal"
               role="dialog"
               aria-modal="true"
-              aria-label={`Metadatos EXIF de ${selectedGallery.title}`}
+              aria-label={`Metadatos EXIF de ${t(selectedGallery.title)}`}
               onClick={() => setSelectedGallery(null)}
             >
               <div
@@ -1750,7 +1755,7 @@ export function App() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="exif-modal-head">
-                  <h3>{selectedGallery.title}</h3>
+                  <h3>{t(selectedGallery.title)}</h3>
                   <button
                     type="button"
                     className="exif-close-btn"
@@ -1764,7 +1769,7 @@ export function App() {
                 {selectedGalleryImage && (
                   <img
                     src={getImageSrc(selectedGalleryImage)}
-                    alt={selectedGallery.title}
+                    alt={t(selectedGallery.title)}
                     className="exif-full-img"
                   />
                 )}

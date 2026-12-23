@@ -209,7 +209,7 @@ export function BedroomScene({
     if (doorHingeRef.current) {
       doorHingeRef.current.rotation.y = THREE.MathUtils.lerp(
         doorHingeRef.current.rotation.y,
-        doorAngle,
+        -doorAngle,
         dt * 4.2
       );
     }
@@ -1411,9 +1411,9 @@ export function BedroomScene({
         {/* Interactive Spanish roller blinds (persiana con lamas horizontales) */}
         <group {...bindInteractable('blinds')}>
           {/* Invisible generous click/hover collider over full window */}
-          <mesh position={[2.24, 1.42, -0.22]} visible={false}>
+          <mesh position={[2.24, 1.42, -0.22]}>
             <boxGeometry args={[0.14, 1.46, 1.38]} />
-            <meshBasicMaterial />
+            <meshBasicMaterial transparent opacity={0} depthWrite={false} colorWrite={false} />
           </mesh>
 
           <group ref={blindsGroupRef} position={[2.26, 1.42, -0.22]}>
@@ -1537,7 +1537,7 @@ export function BedroomScene({
         {/* Pitch-black interior void */}
         <mesh position={[0.02, 1.08, 0]}>
           <boxGeometry args={[0.56, 2.08, 1.18]} />
-          <meshBasicMaterial color="#020204" />
+          <meshBasicMaterial color="#020204" side={THREE.BackSide} />
         </mesh>
 
         {/* Hanging rod & dark coat silhouettes inside */}

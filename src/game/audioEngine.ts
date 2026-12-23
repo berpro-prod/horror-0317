@@ -14,12 +14,13 @@ class AudioEngine {
   private muted = false;
   private ambientStarted = false;
   private clipCache = new Map<string, string>();
+  private preloadPromises = new Map<string, Promise<void>>();
   private voiceEl: PitchAudioElement | null = null;
   private voiceNodes: AudioNode[] = [];
   private voiceLfo: OscillatorNode | null = null;
   private voiceSeq = 0;
   private ringTimer: number | null = null;
-  private ringNodes: OscillatorNode[] = [];
+  private ringNodes = new Set<OscillatorNode>();
 
   private ensureContext(): AudioContext | null {
     if (typeof window === "undefined") return null;
@@ -86,14 +87,23 @@ class AudioEngine {
     return this.muted;
   }
 
-  public async preloadClip(clipId: string): Promise<void> {
-    if (!clipId || this.clipCache.has(clipId)) return;
-    try {
-      const res = await fetch(`${import.meta.env.BASE_URL}audio/${clipId}.mp3`);
-      if (!res.ok) return;
-      const blob = await res.blob();
-      this.clipCache.set(clipId, URL.createObjectURL(blob));
-    } catch {}
+  public preloadClip(clipId: string): Promise<void> {
+    if (!clipId || this.clipCache.has(clipId)) return Promise.resolve();
+    const existing = this.preloadPromises.get(clipId);
+    if (existing) return existing;
+    const promise = (async (): Promise<void> => {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}audio/${clipId}.mp3`);
+        if (!res.ok) return;
+        const blob = await res.blob();
+        this.clipCache.set(clipId, URL.createObjectURL(blob));
+      } catch {
+      } finally {
+        this.preloadPromises.delete(clipId);
+      }
+    })();
+    this.preloadPromises.set(clipId, promise);
+    return promise;
   }
 
   private routeVoiceFx(ctx: AudioContext, src: MediaElementAudioSourceNode, fx: FxProfile): void {
@@ -158,6 +168,7 @@ class AudioEngine {
   }
 
   public async playVoice(clipId: string, fxProfile: FxProfile, onEnded?: () => void): Promise<void> {
+    const ctx = this.ensureContext();
     this.stopVoice();
     const seq = ++this.voiceSeq;
     const el = new Audio(this.clipCache.get(clipId) ?? `${import.meta.env.BASE_URL}audio/${clipId}.mp3`) as PitchAudioElement;
@@ -189,24 +200,34 @@ class AudioEngine {
     el.mozPreservesPitch = true;
     el.webkitPreservesPitch = true;
 
-    const ctx = this.ensureContext();
     if (ctx && this.masterGain) {
       try {
         this.routeVoiceFx(ctx, ctx.createMediaElementSource(el), fxProfile);
       } catch {}
     }
 
-    el.onended = () => {
+    let ended = false;
+    const handleDone = (): void => {
+      if (ended) return;
+      ended = true;
       if (this.voiceEl === el) this.stopVoice();
       onEnded?.();
     };
-    try { await el.play(); } catch {}
+
+    el.onended = handleDone;
+    el.onerror = handleDone;
+    try {
+      await el.play();
+    } catch {
+      handleDone();
+    }
   }
 
   public stopVoice(): void {
     this.voiceSeq++;
     if (this.voiceEl) {
       this.voiceEl.onended = null;
+      this.voiceEl.onerror = null;
       this.voiceEl.pause();
       this.voiceEl.src = "";
       this.voiceEl = null;
@@ -255,9 +276,13 @@ class AudioEngine {
           gain.gain.setValueAtTime(0.07, t0 + offset + 0.3);
           gain.gain.exponentialRampToValueAtTime(0.0001, t0 + offset + 0.34);
           osc.connect(gain).connect(this.masterGain);
+          this.ringNodes.add(osc);
+          osc.onended = () => {
+            this.ringNodes.delete(osc);
+            try { osc.disconnect(); gain.disconnect(); } catch {}
+          };
           osc.start(t0 + offset);
           osc.stop(t0 + offset + 0.36);
-          this.ringNodes.push(osc);
         }
       }
     };
@@ -271,9 +296,10 @@ class AudioEngine {
       this.ringTimer = null;
     }
     for (const osc of this.ringNodes) {
+      osc.onended = null;
       try { osc.stop(); osc.disconnect(); } catch {}
     }
-    this.ringNodes = [];
+    this.ringNodes.clear();
   }
 
   public playNotify(): void {
@@ -313,10 +339,12 @@ class AudioEngine {
   }
 
   public playDoorKnock(count = 3): void {
-    const ctx = this.ctx;
-    if (!ctx || this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || this.muted) return;
+    const n = Math.max(0, Math.floor(count));
     const now = ctx.currentTime;
-    for (let i = 0; i < count; i++) {
+    const pattern: number[] = [];
+    for (let i = 0; i < n; i++) {
       const t = now + i * 0.28;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -327,20 +355,22 @@ class AudioEngine {
       filter.type = "lowpass";
       filter.frequency.setValueAtTime(260, t);
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.85, t + 0.008);
+      gain.gain.linearRampToValueAtTime(0.6, t + 0.008);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.masterGain);
       osc.start(t);
       osc.stop(t + 0.24);
+      if (i > 0) pattern.push(160);
+      pattern.push(45 + i * 15);
     }
-    this.haptic([45, 160, 55, 160, 75]);
+    if (pattern.length > 0) this.haptic(pattern);
   }
 
   public playSwitchClick(): void {
-    const ctx = this.ctx;
-    if (!ctx || this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || this.muted) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -350,15 +380,15 @@ class AudioEngine {
     gain.gain.setValueAtTime(0.18, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
     osc.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.masterGain);
     osc.start(now);
     osc.stop(now + 0.04);
     this.haptic(14);
   }
 
   public playDoorCreak(): void {
-    const ctx = this.ctx;
-    if (!ctx || this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || this.muted) return;
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const lfo = ctx.createOscillator();
@@ -380,7 +410,7 @@ class AudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.001, now + 1.55);
     osc.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.masterGain);
     osc.start(now);
     lfo.start(now);
     osc.stop(now + 1.6);
@@ -388,8 +418,8 @@ class AudioEngine {
   }
 
   public playPageTurn(): void {
-    const ctx = this.ctx;
-    if (!ctx || this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || this.muted) return;
     const now = ctx.currentTime;
     const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.2), ctx.sampleRate);
     const data = buf.getChannelData(0);
@@ -407,14 +437,14 @@ class AudioEngine {
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
     src.connect(filter);
     filter.connect(gain);
-    gain.connect(ctx.destination);
+    gain.connect(this.masterGain);
     src.start(now);
     this.haptic(10);
   }
 
   public playHeartbeat(): void {
-    const ctx = this.ctx;
-    if (!ctx || this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain || this.muted) return;
     const now = ctx.currentTime;
     for (const [offset, peak] of [[0, 0.38], [0.22, 0.26]] as const) {
       const t = now + offset;
@@ -427,7 +457,7 @@ class AudioEngine {
       gain.gain.linearRampToValueAtTime(peak, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(this.masterGain);
       osc.start(t);
       osc.stop(t + 0.2);
     }
