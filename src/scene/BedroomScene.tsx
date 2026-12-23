@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
-import { ContactShadows, Environment, Lightformer } from '@react-three/drei';
+import { ContactShadows, Environment, MeshReflectorMaterial } from '@react-three/drei';
 import {
   Bloom,
   ChromaticAberration,
@@ -42,6 +42,7 @@ export interface BedroomSceneProps {
   lightsFlicker: boolean;
   tension: number;
   shakeIntensity: number;
+  moveInputRef?: { current: { x: number; y: number } };
 }
 
 const SLAT_COUNT = 16;
@@ -117,6 +118,7 @@ export function BedroomScene({
   lightsFlicker,
   tension,
   shakeIntensity,
+  moveInputRef,
 }: BedroomSceneProps): React.JSX.Element {
   const { gl, scene } = useThree();
   const [hoveredId, setHoveredId] = useState<InteractableId | null>(null);
@@ -374,45 +376,14 @@ export function BedroomScene({
         onLookTargetHandled={onLookTargetHandled}
         onCutsceneEnd={onCutsceneEnd}
         shakeIntensity={shakeIntensity}
+        doorOpen={doorAngle > 0.2}
+        moveInputRef={moveInputRef}
       />
 
       <ambientLight intensity={0.46} color="#4d6490" />
       <hemisphereLight args={['#6e90c8', '#423226', 0.72]} />
 
-      <Environment resolution={256} frames={1}>
-        <Lightformer
-          form="rect"
-          intensity={2.4}
-          color="#76a3e3"
-          position={[6, 2.6, -0.3]}
-          rotation={[0, -Math.PI / 2, 0]}
-          scale={[3.2, 2.6, 1]}
-        />
-        <Lightformer
-          form="circle"
-          intensity={1.6}
-          color="#ffb163"
-          position={[-4.5, 1.4, 2.2]}
-          rotation={[0, Math.PI / 2, 0]}
-          scale={2.2}
-        />
-        <Lightformer
-          form="rect"
-          intensity={1.1}
-          color="#466996"
-          position={[0, 1.5, -6.5]}
-          rotation={[0, 0, 0]}
-          scale={[2.2, 2.8, 1]}
-        />
-        <Lightformer
-          form="ring"
-          intensity={0.45}
-          color="#1e2a45"
-          position={[0, 5.5, 0]}
-          rotation={[Math.PI / 2, 0, 0]}
-          scale={6}
-        />
-      </Environment>
+      <Environment files={`${import.meta.env.BASE_URL}pbr/env_night.hdr`} environmentIntensity={0.48} />
 
       <primitive object={moonTarget} position={[-0.12, 0.56, 1.25]} />
       <spotLight
@@ -690,15 +661,20 @@ export function BedroomScene({
 
       {/* ================= DARK HALLWAY (z: -2.6 .. -7.6) ================= */}
       <group name="dark-hallway">
-        {/* Spanish hydraulic tile floor */}
+        {/* Spanish hydraulic tile floor with planar reflection */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -5.16]} receiveShadow>
           <planeGeometry args={[1.56, 5.04]} />
-          <meshStandardMaterial
+          <MeshReflectorMaterial
             map={textures.tileMap}
-            bumpMap={textures.tileBump}
-            bumpScale={0.014}
-            roughness={0.42}
-            metalness={0.08}
+            normalMap={textures.tileNormal}
+            roughnessMap={textures.tileRough}
+            resolution={512}
+            mirror={0.35}
+            mixBlur={1.6}
+            mixStrength={0.65}
+            roughness={0.38}
+            metalness={0.12}
+            color="#c8d0da"
           />
         </mesh>
 

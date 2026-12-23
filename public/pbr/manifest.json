@@ -1,0 +1,41 @@
+[
+  {
+    "slotName": "wall",
+    "id": "beige_wall_001",
+    "mapExt": "jpg",
+    "normalExt": "jpg",
+    "roughExt": "jpg"
+  },
+  {
+    "slotName": "wood",
+    "id": "american_walnut_veneer",
+    "mapExt": "jpg",
+    "normalExt": "jpg",
+    "roughExt": "jpg"
+  },
+  {
+    "slotName": "floor",
+    "id": "dark_wooden_planks",
+    "mapExt": "jpg",
+    "normalExt": "jpg",
+    "roughExt": "jpg"
+  },
+  {
+    "slotName": "tile",
+    "id": "brown_floor_tiles",
+    "mapExt": "jpg",
+    "normalExt": "jpg",
+    "roughExt": "jpg"
+  },
+  {
+    "slotName": "linen",
+    "id": "cotton_jersey",
+    "mapExt": "jpg",
+    "normalExt": "jpg",
+    "roughExt": "jpg"
+  },
+  {
+    "id": "brown_photostudio_01",
+    "file": "env_night.hdr"
+  }
+]
