@@ -5,7 +5,6 @@ import {
   Bloom,
   ChromaticAberration,
   EffectComposer,
-  Noise,
   ToneMapping,
   Vignette,
 } from '@react-three/postprocessing';
@@ -1789,8 +1788,7 @@ export function BedroomScene({
           radialModulation={false}
           modulationOffset={0.15}
         />
-        <Noise opacity={0.045} />
-        <Vignette eskil={false} offset={0.28} darkness={0.42} />
+        <Vignette eskil={false} offset={0.28} darkness={0.22} />
         <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
     </>
